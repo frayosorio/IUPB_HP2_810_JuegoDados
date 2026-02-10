@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Font;
+import java.util.Random;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -8,20 +9,25 @@ import javax.swing.JLabel;
 
 public class FrmJuego extends JFrame {
 
+    Dado dado1, dado2;
+    Random r;
+    JLabel lblDado1, lblDado2;
+
+
     public FrmJuego() {
         setSize(500, 400);
         setTitle("Juego de Dados");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
 
-        JLabel lblDado1 = new JLabel();
+        lblDado1 = new JLabel();
         String archivoImagen = "/imagenes/1.jpg";
         ImageIcon imgDado = new ImageIcon(getClass().getResource(archivoImagen));
         lblDado1.setIcon(imgDado);
         lblDado1.setBounds(10, 10, imgDado.getIconWidth(), imgDado.getIconHeight());
         add(lblDado1);
 
-        JLabel lblDado2 = new JLabel();
+        lblDado2 = new JLabel();
         lblDado2.setIcon(imgDado);
         lblDado2.setBounds(20 + imgDado.getIconWidth(), 10, imgDado.getIconWidth(), imgDado.getIconHeight());
         add(lblDado2);
@@ -61,6 +67,25 @@ public class FrmJuego extends JFrame {
         JButton btnLanzar = new JButton("Lanzar");
         btnLanzar.setBounds(10, 60 + imgDado.getIconHeight(), 100, 25);
         add(btnLanzar);
+
+        // eventos
+        btnIniciar.addActionListener(e -> {
+            iniciar();
+        });
+
+        btnLanzar.addActionListener(e -> {
+            lanzar();
+        });
+
     }
 
+    private void iniciar() {
+    }
+
+    private void lanzar() {
+        dado1.lanzar(r);
+        dado1.mostrar(lblDado1);
+        dado2.lanzar(r);
+        dado2.mostrar(lblDado2);
+    }
 }
